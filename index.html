@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!-- Kindle 优化：禁止自动页面缩放 -->
+<meta name="HandheldFriendly" content="true">
+<title>Kindle 时钟 · 北京时间</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #fff;
+    color: #111;
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    display: table;
+    width: 100%; height: 100%;
+  }
+
+  .center {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  .time {
+    font-size: 28vw;
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 冒号用更细的字重，不用动画避免 e-ink 频繁刷新 */
+  .time .colon {
+    font-weight: 100;
+    opacity: 0.35;
+  }
+
+  .date-block {
+    margin-top: 4vh;
+    font-size: 5vw;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+  }
+
+  .weekday {
+    font-size: 4vw;
+    font-weight: 400;
+    opacity: 0.45;
+    margin-top: 0.5vh;
+    letter-spacing: 0.12em;
+  }
+
+  .footer {
+    position: fixed;
+    bottom: 2vh;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 2.5vw;
+    opacity: 0.18;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== 竖屏 Kindle (如 Paperwhite 600×800) ===== */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .time { font-size: 30vw; }
+    .date-block { font-size: 5.5vw; margin-top: 3vh; }
+    .weekday { font-size: 4.5vw; }
+    .footer { font-size: 3vw; bottom: 1.5vh; }
+  }
+
+  /* ===== Kindle 横屏 ===== */
+  @media (orientation: landscape) {
+    .time { font-size: 18vw; }
+    .date-block { font-size: 3.5vw; margin-top: 1.5vh; }
+    .weekday { font-size: 3vw; }
+    .footer { font-size: 1.8vw; }
+  }
+
+  /* ===== 高分辨率 Kindle (Oasis 等 ~1264×1680) ===== */
+  @media (min-width: 1000px) {
+    .time { font-size: 22vw; }
+    .date-block { font-size: 4.5vw; }
+    .weekday { font-size: 3.5vw; }
+    .footer { font-size: 2vw; }
+  }
+</style>
+</head>
+<body>
+
+<div class="center">
+  <div class="time" id="time">--<span class="colon">:</span>--<span class="colon">:</span>--</div>
+  <div class="date-block" id="date">----年--月--日</div>
+  <div class="weekday" id="weekday">星期-</div>
+</div>
+
+<div class="footer">Kindle Clock · Beijing</div>
+
+<script>
+(function() {
+  var timeEl = document.getElementById('time');
+  var dateEl = document.getElementById('date');
+  var weekdayEl = document.getElementById('weekday');
+
+  var weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+
+  function pad(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  var lastSecond = -1;
+
+  function tick() {
+    var now = new Date();
+
+    // 北京时间 = UTC + 8
+    var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    var bj = new Date(utc + 8 * 3600000);
+
+    var h = bj.getHours();
+    var m = bj.getMinutes();
+    var s = bj.getSeconds();
+
+    // 仅在秒数变化时更新，减少不必要的 DOM 操作
+    if (s !== lastSecond) {
+      lastSecond = s;
+      var hh = pad(h);
+      var mm = pad(m);
+      var ss = pad(s);
+      timeEl.innerHTML = hh + '<span class="colon">:</span>' + mm + '<span class="colon">:</span>' + ss;
+
+      // 日期在 00:00:00 时更新
+      if (h === 0 && m === 0 && s === 0) {
+        var Y = bj.getFullYear();
+        var M = bj.getMonth() + 1;
+        var D = bj.getDate();
+        var w = bj.getDay();
+        dateEl.textContent = Y + '年' + M + '月' + D + '日';
+        weekdayEl.textContent = '星期' + weekdays[w];
+      }
+
+      // 首次加载时更新日期
+      if (!window._dateInited) {
+        window._dateInited = true;
+        var Y = bj.getFullYear();
+        var M = bj.getMonth() + 1;
+        var D = bj.getDate();
+        var w = bj.getDay();
+        dateEl.textContent = Y + '年' + M + '月' + D + '日';
+        weekdayEl.textContent = '星期' + weekdays[w];
+      }
+    }
+  }
+
+  tick();
+  setInterval(tick, 500);
+})();
+</script>
+
+</body>
+</html>
