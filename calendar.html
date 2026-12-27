@@ -3,7 +3,7 @@
 <head><meta charset="UTF-8">
 <meta name="viewport" content="width=1072,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
-<title>小Q时钟 v3.9</title>
+<title>小Q时钟 v3.10</title>
 <style>
 *{margin:0;padding:0}
 html{width:1072px;height:1200px;overflow:hidden}
@@ -14,8 +14,8 @@ body{width:1072px;height:1200px;overflow:hidden;background:#fff;font-family:"Ama
 .info .wi{font-size:58px;position:relative;top:-5px}
 .info .wd{font-size:60px;font-weight:700}
 .clock{padding-top:16px;font-size:0}
-.clock .card{display:inline-block;will-change:contents;width:210px;height:300px;background:#1a1a1a;margin:0 10px;vertical-align:top;position:relative;border-radius:12px;overflow:hidden}
-.clock .card .n{display:block;width:100%;height:100%;line-height:300px;font-size:260px;font-weight:600;text-align:center;color:#fff;position:relative;top:10px;will-change:contents}
+.clock .card{display:inline-block;width:210px;height:300px;background:#1a1a1a;margin:0 10px;vertical-align:top;position:relative;border-radius:12px;overflow:hidden}
+.clock .card .n{display:block;width:100%;height:100%;line-height:300px;font-size:260px;font-weight:600;text-align:center;color:#fff;position:relative;top:10px;}
 .clock .card::after{content:'';position:absolute;left:0;top:50%;width:100%;height:2px;background:#555}
 .clock .dot{display:inline-block;width:36px;height:300px;vertical-align:top;position:relative}
 .clock .dot i{position:absolute;left:8px;width:20px;height:20px;border-radius:50%;background:#888}
@@ -64,7 +64,7 @@ hr.r{border:none;border-top:1px solid #999;width:956px;margin:14px auto 4px}
 /* === 诊断日志系统 === */
 var DIAG=[],DIAGMODE=location.search.indexOf('diag')>=0;function diag(t,m,d){try{var n=nowT(),u=n.getTime()+n.getTimezoneOffset()*60000,bj=new Date(u+28800000);DIAG.push({t:bj.toLocaleString(),tag:t,msg:m,data:d||''});if(DIAG.length>100)DIAG.shift();if(DIAGMODE)localStorage.setItem('clock10_diag',JSON.stringify(DIAG))}catch(e){}}
 function showDiag(){if(location.search.indexOf('diag')>=0){setTimeout(function(){var p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;width:1072px;height:1200px;background:#fff;z-index:999;overflow:auto;font-size:24px;padding:20px';var h='<h2 style="font-size:36px;margin-bottom:10px">[诊断日志]</h2><button onclick="this.parentElement.remove()" style="font-size:30px;margin:0 10px 10px 0">关闭</button><button onclick="try{localStorage.removeItem(\'clock10_diag\')}catch(e){};DIAG=[];var pre=this.parentElement.getElementsByTagName(\'pre\')[0];if(pre)pre.textContent=\'\'" style="font-size:30px;margin-bottom:10px">清空</button><pre style="font-size:20px;line-height:1.6">';var logs=JSON.parse(localStorage.getItem('clock10_diag')||'[]');for(var i=logs.length-1;i>=0;i--){var l=logs[i];h+=l.t+' ['+l.tag+'] '+l.msg+(l.data?' | '+l.data:'')+'\\n'}h+='</pre>';p.innerHTML=h;document.body.appendChild(p)},500)}}
-function z(n){return(n<10?'0':'')+n}function einkRefresh(f){try{if(f){if(document.body){document.body.style.opacity='0.99';setTimeout(function(){if(document.body)document.body.style.opacity='1'},100)}}else{var r=document.getElementById('n0');if(r){r.style.opacity='0.99';setTimeout(function(){if(r)r.style.opacity='1'},100)}}}catch(e){}}
+function z(n){return(n<10?'0':'')+n}function einkRefresh(f){}
 var SKEW=0;function nowT(){return new Date(Date.now()+SKEW)}
 var LUNAR=[0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,0x06566,0x0d4a0,0x0ea50,0x16a95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x05ac0,0x0ab60,0x096d5,0x092e0,0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06aa0,0x1a6c4,0x0aae0,0x092e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,0x0d520];
 var LD='一二三四五六七八九十';
@@ -113,7 +113,7 @@ function fatherDay(y){var d=new Date(y,5,1);var fs=7-d.getDay();if(fs===7)fs=0;r
 function buildFestivals(y){var o={},k;var st=buildSolarTerms(y);for(k in st){if(st.hasOwnProperty(k))o[k]=st[k]}var lf=buildLunarFest(y);for(k in lf){if(lf.hasOwnProperty(k))o[k]=lf[k]}o[motherDay(y)]='母亲节';o[fatherDay(y)]='父亲节';for(k in FEST_FIXED){if(FEST_FIXED.hasOwnProperty(k))o[y+'-'+k]=FEST_FIXED[k]}return o}
 function initFest(){var n=nowT(),y=n.getFullYear(),i,k,f;for(i=y-1;i<=y+1;i++){f=buildFestivals(i);for(k in f){if(f.hasOwnProperty(k))FEST[k]=f[k]}}}
 function initFallback(){var k;for(k in H_FB){if(H_FB.hasOwnProperty(k))HOL[k]=H_FB[k]}}
-var HOL_SRC=[{u:'https://fastly.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{Y}.json',p:'hc'},{u:'https://gcore.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{Y}.json',p:'hc'},{u:'https://cdn.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{Y}.json',p:'hc'},{u:'https://holiday.ailcc.com/api/holiday/year/{Y}',p:'ailcc'},{u:'https://timor.tech/api/holiday/year/{Y}',p:'timor'}];function parseHol(p,txt,year){var fresh={},k,count=0;try{var d=JSON.parse(txt);if(p==='hc'){var a=d&&d.days;if(!a||!a.length)return null;for(k=0;k<a.length;k++){var it=a[k];if(!it||!it.date)continue;if(it.isOffDay===true){fresh[it.date]=it.name||'节日';count++}else if(it.isOffDay===false){fresh[it.date]='补班';count++}}}else if(p==='ailcc'){if(d.code!==0||!d.holiday)return null;for(k in d.holiday){if(!d.holiday.hasOwnProperty(k))continue;var item=d.holiday[k];var name=(item.name||'').replace(/[（(]休[）)]/g,'').trim();if(item.holiday===true&&name){fresh[year+'-'+k]=name;count++}else if(item.holiday===false){fresh[year+'-'+k]='补班';count++}}}else if(p==='timor'){if(d.code!==0||!d.holiday)return null;for(k in d.holiday){if(!d.holiday.hasOwnProperty(k))continue;var t=d.holiday[k];if(t&&t.holiday===true&&t.name){fresh[year+'-'+k]=t.name;count++}else if(t&&t.holiday===false){fresh[year+'-'+k]='补班';count++}}}}catch(e){}return count>0?fresh:null}function fetchHolidays(year,retry){if(!retry)retry=0;if(retry>=HOL_SRC.length)return;var src=HOL_SRC[retry],url=src.u.replace('{Y}',year);var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=9000;x.onload=function(){var fresh=null;if(x&&x.status===200){try{var dstr=x.getResponseHeader('Date');if(dstr){var se=Date.parse(dstr);if(se){var sk=se-Date.now();if(Math.abs(sk)<86400000){SKEW=sk;diag('time','对时偏差(秒)',(sk/1000).toFixed(1))}}}}catch(e){}fresh=parseHol(src.p,x.responseText,year);diag('holiday','响应',url+' -> '+(fresh?Object.keys(fresh).length+'条':'空'))}if(fresh){for(var k in fresh){if(fresh.hasOwnProperty(k))HOL[k]=fresh[k]}reCal();return}x=null;fetchHolidays(year,retry+1)};x.ontimeout=function(){diag('holiday','超时',url);x=null;fetchHolidays(year,retry+1)};x.onerror=function(){diag('holiday','网络错误',url);x=null;fetchHolidays(year,retry+1)};x.send()}
+var HOL_SRC=[{u:'https://fastly.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{Y}.json',p:'hc'},{u:'https://gcore.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{Y}.json',p:'hc'},{u:'https://cdn.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{Y}.json',p:'hc'},{u:'https://holiday.ailcc.com/api/holiday/year/{Y}',p:'ailcc'},{u:'https://timor.tech/api/holiday/year/{Y}',p:'timor'}];function parseHol(p,txt,year){var fresh={},k,count=0;try{var d=JSON.parse(txt);if(p==='hc'){var a=d&&d.days;if(!a||!a.length)return null;for(k=0;k<a.length;k++){var it=a[k];if(!it||!it.date)continue;if(it.isOffDay===true){fresh[it.date]=it.name||'节日';count++}else if(it.isOffDay===false){fresh[it.date]='补班';count++}}}else if(p==='ailcc'){if(d.code!==0||!d.holiday)return null;for(k in d.holiday){if(!d.holiday.hasOwnProperty(k))continue;var item=d.holiday[k];var name=(item.name||'').replace(/[（(]休[）)]/g,'').trim();if(item.holiday===true&&name){fresh[year+'-'+k]=name;count++}else if(item.holiday===false){fresh[year+'-'+k]='补班';count++}}}else if(p==='timor'){if(d.code!==0||!d.holiday)return null;for(k in d.holiday){if(!d.holiday.hasOwnProperty(k))continue;var t=d.holiday[k];if(t&&t.holiday===true&&t.name){fresh[year+'-'+k]=t.name;count++}else if(t&&t.holiday===false){fresh[year+'-'+k]='补班';count++}}}}catch(e){}return count>0?fresh:null}function fetchHolidays(year,retry){if(!retry)retry=0;if(retry>=HOL_SRC.length)return;var src=HOL_SRC[retry],url=src.u.replace('{Y}',year);var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=9000;x.onload=function(){var fresh=null;if(x&&x.status===200){try{var dstr=x.getResponseHeader('Date');if(dstr){var se=Date.parse(dstr);if(se){var sk=se-Date.now();if(Math.abs(sk)<86400000){SKEW=sk;diag('time','对时偏差(秒)',(sk/1000).toFixed(1))}}}}catch(e){}fresh=parseHol(src.p,x.responseText,year);diag('holiday','响应',url+' -> '+(fresh?Object.keys(fresh).length+'条':'空'))}if(fresh){for(var k in fresh){if(fresh.hasOwnProperty(k))HOL[k]=fresh[k]}saveHolCache(year,fresh);reCal();return}x=null;fetchHolidays(year,retry+1)};x.ontimeout=function(){diag('holiday','超时',url);x=null;fetchHolidays(year,retry+1)};x.onerror=function(){diag('holiday','网络错误',url);x=null;fetchHolidays(year,retry+1)};x.send()}
 function reCal(){var n=nowT(),u=n.getTime()+n.getTimezoneOffset()*60000;bCal(new Date(u+28800000));updateCountdown()}
 function updateCountdown(){
   var n=nowT(),u=n.getTime()+n.getTimezoneOffset()*60000,bj=new Date(u+28800000);
@@ -191,16 +191,136 @@ function bCal(bj){
   document.getElementById('tbl').innerHTML=h;
 }
 var pH=-1,pM=-1,pD=-1,pY=nowT().getFullYear(),dotOn=true,DOT_DOTS=null;
-function tick(){try{var n=nowT(),u=n.getTime()+n.getTimezoneOffset()*60000,bj=new Date(u+28800000);var hh=z(bj.getHours()),mm=z(bj.getMinutes());if(bj.getFullYear()!==pY){pY=bj.getFullYear();initFest();initFallback();fetchHolidays(pY)}if(bj.getHours()!==pH||bj.getMinutes()!==pM){pH=bj.getHours();pM=bj.getMinutes();document.getElementById('n0').textContent=hh.charAt(0);document.getElementById('n1').textContent=hh.charAt(1);document.getElementById('n2').textContent=mm.charAt(0);document.getElementById('n3').textContent=mm.charAt(1);einkRefresh();dotOn=!dotOn;var dc=dotOn?'#888':'#ccc';for(var di=0;di<DOT_DOTS.length;di++)DOT_DOTS[di].style.background=dc}if(bj.getDate()!==pD){pD=bj.getDate();document.getElementById('dt').textContent=bj.getFullYear()+'·'+(bj.getMonth()+1)+'·'+bj.getDate();document.getElementById('dw').textContent=wds[bj.getDay()];bCal(bj);updateCountdown()}}catch(e){diag('tick','时钟更新错误',(e&&e.message)||'')}}
+function tick(){try{var n=nowT(),u=n.getTime()+n.getTimezoneOffset()*60000,bj=new Date(u+28800000);var hh=z(bj.getHours()),mm=z(bj.getMinutes());if(bj.getFullYear()!==pY){pY=bj.getFullYear();initFest();initFallback();fetchHolidays(pY)}if(bj.getHours()!==pH||bj.getMinutes()!==pM){pH=bj.getHours();pM=bj.getMinutes();document.getElementById('n0').textContent=hh.charAt(0);document.getElementById('n1').textContent=hh.charAt(1);document.getElementById('n2').textContent=mm.charAt(0);document.getElementById('n3').textContent=mm.charAt(1);dotOn=!dotOn;var dc=dotOn?'#888':'#ccc';for(var di=0;di<DOT_DOTS.length;di++)DOT_DOTS[di].style.background=dc;healthTick()}if(bj.getDate()!==pD){pD=bj.getDate();document.getElementById('dt').textContent=bj.getFullYear()+'·'+(bj.getMonth()+1)+'·'+bj.getDate();document.getElementById('dw').textContent=wds[bj.getDay()];bCal(bj);updateCountdown()}}catch(e){diag('tick','时钟更新错误',(e&&e.message)||'')}}
 function wx(retry){if(!retry)retry=0;
 /* 主源: uapis.cn (国产直接中文) */
-if(retry===0){var x=new XMLHttpRequest();x.open('GET','https://uapis.cn/api/v1/misc/weather',true);x.timeout=10000;x.onload=function(){diag('weather','uapis响应',x.status);var ok=0;if(x&&(x.status===200||x.status===400)){try{var d=JSON.parse(x.responseText);if(d&&d.weather){ok=1;document.getElementById('wt').textContent=Math.round(d.temperature)+'°';var w=d.weather;var UM={'晴':'☀','少云':'☁☀','多云':'☁☀','阴':'☁','雾':'≡','霾':'≡','小雨':'☂','中雨':'☔','大雨':'☔','雷阵雨':'⚡','雷暴':'⚡','雪':'❄','小雪':'❄','中雪':'❄','大雪':'❄','雨夹雪':'☔'};document.getElementById('wi').textContent=UM[w]||'☁';document.getElementById('wd').textContent=w}}catch(e){}}if(!ok)wx(1);x=null};x.ontimeout=function(){diag('weather','uapis超时','');x=null;wx(1)};x.onerror=function(){diag('weather','uapis错误','');x=null;wx(1)};x.send()}
+if(retry===0){var x=new XMLHttpRequest();x.open('GET','https://uapis.cn/api/v1/misc/weather',true);x.timeout=10000;x.onload=function(){diag('weather','uapis响应',x.status);var ok=0;if(x&&(x.status===200||x.status===400)){try{var d=JSON.parse(x.responseText);if(d&&d.weather){ok=1;document.getElementById('wt').textContent=Math.round(d.temperature)+'°';var w=d.weather;var UM={'晴':'☀','少云':'☁☀','多云':'☁☀','阴':'☁','雾':'≡','霾':'≡','小雨':'☂','中雨':'☔','大雨':'☔','雷阵雨':'⚡','雷暴':'⚡','雪':'❄','小雪':'❄','中雪':'❄','大雪':'❄','雨夹雪':'☔'};document.getElementById('wi').textContent=UM[w]||'☁';document.getElementById('wd').textContent=w;saveWx()}}catch(e){}}if(!ok)wx(1);x=null};x.ontimeout=function(){diag('weather','uapis超时','');x=null;wx(1)};x.onerror=function(){diag('weather','uapis错误','');x=null;wx(1)};x.send()}
 /* 备用1: Open-Meteo (海外兜底) */
-else if(retry===1){var x2=new XMLHttpRequest();x2.open('GET','https://api.open-meteo.com/v1/forecast?latitude=30.59&longitude=114.31&current=temperature_2m,weather_code&timezone=Asia%2FShanghai',true);x2.timeout=15000;x2.onload=function(){diag('weather','open-meteo响应',x2.status);var ok=0;if(x2&&x2.status===200){try{var d=JSON.parse(x2.responseText);document.getElementById('wt').textContent=Math.round(d.current.temperature_2m)+'°';var wc=d.current.weather_code;var xWM={0:'☀',1:'☀ ',2:'☁☀',3:'☁',45:'≡',48:'≡',51:'☂',53:'☂',55:'☂',61:'☔',63:'☔',65:'☔',71:'❄',73:'❄',75:'❄',80:'☔',81:'☔',82:'☔',85:'❄',86:'❄',95:'⚡',96:'⚡',99:'⚡'};var xWD={0:'晴',1:'少云',2:'多云',3:'阴',45:'雾',48:'雾',51:'小雨',53:'小雨',55:'小雨',61:'雨',63:'雨',65:'雨',71:'雪',73:'雪',75:'雪',80:'阵雨',81:'阵雨',82:'阵雨',85:'小雪',86:'小雪',95:'雷暴',96:'雷暴',99:'雷暴'};if(d.current.temperature_2m>30){if(wc>=51&&wc<=55||wc>=61&&wc<=65){wc=0}}document.getElementById('wi').textContent=xWM[wc]||'';document.getElementById('wd').textContent=xWD[wc]||'--';ok=1}catch(e){}}if(!ok)wx(2);x2=null};x2.ontimeout=function(){diag('weather','open-meteo超时','');x2=null;wx(2)};x2.onerror=function(){diag('weather','open-meteo错误','');x2=null;wx(2)};x2.send()}
+else if(retry===1){var x2=new XMLHttpRequest();x2.open('GET','https://api.open-meteo.com/v1/forecast?latitude=30.59&longitude=114.31&current=temperature_2m,weather_code&timezone=Asia%2FShanghai',true);x2.timeout=15000;x2.onload=function(){diag('weather','open-meteo响应',x2.status);var ok=0;if(x2&&x2.status===200){try{var d=JSON.parse(x2.responseText);document.getElementById('wt').textContent=Math.round(d.current.temperature_2m)+'°';var wc=d.current.weather_code;var xWM={0:'☀',1:'☀ ',2:'☁☀',3:'☁',45:'≡',48:'≡',51:'☂',53:'☂',55:'☂',61:'☔',63:'☔',65:'☔',71:'❄',73:'❄',75:'❄',80:'☔',81:'☔',82:'☔',85:'❄',86:'❄',95:'⚡',96:'⚡',99:'⚡'};var xWD={0:'晴',1:'少云',2:'多云',3:'阴',45:'雾',48:'雾',51:'小雨',53:'小雨',55:'小雨',61:'雨',63:'雨',65:'雨',71:'雪',73:'雪',75:'雪',80:'阵雨',81:'阵雨',82:'阵雨',85:'小雪',86:'小雪',95:'雷暴',96:'雷暴',99:'雷暴'};if(d.current.temperature_2m>30){if(wc>=51&&wc<=55||wc>=61&&wc<=65){wc=0}}document.getElementById('wi').textContent=xWM[wc]||'';document.getElementById('wd').textContent=xWD[wc]||'--';saveWx();ok=1}catch(e){}}if(!ok)wx(2);x2=null};x2.ontimeout=function(){diag('weather','open-meteo超时','');x2=null;wx(2)};x2.onerror=function(){diag('weather','open-meteo错误','');x2=null;wx(2)};x2.send()}
 /* 备用2: wttr.in (最后兜底, 含完整英文→中文翻译) */
-else if(retry===2){var x3=new XMLHttpRequest();x3.open('GET','https://wttr.in/30.59,114.31?format=j1',true);x3.timeout=15000;x3.onload=function(){diag('weather','wttr响应',x3.status);var ok=0;if(x3&&x3.status===200){try{var d=JSON.parse(x3.responseText);if(d&&d.current_condition&&d.current_condition[0]){ok=1;document.getElementById('wt').textContent=Math.round(d.current_condition[0].temp_C)+'°';var desc=(d.current_condition[0].weatherDesc[0].value||'').trim();var yWW={'Sunny':'☀','Clear':'☀','Sunny ':'☀','Partly cloudy':'⛅','Partly Cloudy':'⛅','Cloudy':'☁','Overcast':'☁','Mist':'≡','Fog':'≡','Fog ':'≡','Light drizzle':'☂','Drizzle':'☂','Light rain':'☔','Light rain shower':'☔','Moderate rain':'☔','Heavy rain':'☔','Heavy rain at times':'☔','Moderate or heavy rain shower':'☔','Torrential rain shower':'☔','Light freezing rain':'☔','Patchy rain possible':'☂','Patchy light drizzle':'☂','Patchy light rain':'☂','Light sleet':'☔','Moderate or heavy sleet':'☔','Light snow':'❄','Snow':'❄','Heavy snow':'❄','Patchy snow possible':'❄','Light snow showers':'❄','Moderate or heavy snow showers':'❄','Blowing snow':'❄','Blizzard':'❄','Light sleet showers':'☔','Moderate or heavy sleet showers':'☔','Thunderstorm':'⛈','Thunderstorms':'⛈','Thunderstorms ':'⛈','Patchy light rain with thunder':'⛈','Moderate or heavy rain with thunder':'⛈','Patchy light snow with thunder':'⛈','Moderate or heavy snow with thunder':'⛈'};var yWD={'Sunny':'晴','Clear':'晴','Sunny ':'晴','Partly cloudy':'多云','Partly Cloudy':'多云','Cloudy':'阴','Overcast':'阴','Mist':'雾','Fog':'雾','Fog ':'雾','Light drizzle':'小雨','Drizzle':'小雨','Light rain':'雨','Light rain shower':'阵雨','Moderate rain':'雨','Heavy rain':'大雨','Heavy rain at times':'大雨','Moderate or heavy rain shower':'阵雨','Torrential rain shower':'大暴雨','Light freezing rain':'冻雨','Patchy rain possible':'可能有雨','Patchy light drizzle':'毛毛雨','Patchy light rain':'小雨','Light sleet':'雨夹雪','Moderate or heavy sleet':'雨夹雪','Light snow':'雪','Snow':'雪','Heavy snow':'大雪','Patchy snow possible':'可能有雪','Light snow showers':'小雪','Moderate or heavy snow showers':'中到大雪','Blowing snow':'吹雪','Blizzard':'暴风雪','Light sleet showers':'雨夹雪阵雨','Moderate or heavy sleet showers':'雨夹雪阵雨','Thunderstorm':'雷暴','Thunderstorms':'雷暴','Thunderstorms ':'雷暴','Patchy light rain with thunder':'雷阵雨','Moderate or heavy rain with thunder':'雷暴伴有大雨','Patchy light snow with thunder':'雷暴伴有小雪','Moderate or heavy snow with thunder':'雷暴伴有大雪'};document.getElementById('wi').textContent=yWW[desc]||'☁';document.getElementById('wd').textContent=yWD[desc]||desc}}catch(e){}}x3=null};x3.ontimeout=function(){diag('weather','wttr超时','');x3=null};x3.onerror=function(){diag('weather','wttr错误','');x3=null};x3.send()}}
-diag('init','页面加载','');showDiag();initFallback();initFest();var calOffset=0,SWIPE_THRESH=45;(function(){var k;for(k in FEST){if(FEST.hasOwnProperty(k)&&FEST[k]==='清明')HOL[k]='清明'}})();DOT_DOTS=document.querySelectorAll('.dot i');tick();setTimeout(wx,3000);updateCountdown();fetchHolidays(nowT().getFullYear());setInterval(tick,10000);setInterval(wx,900000);setInterval(function(){einkRefresh(true)},1800000);setInterval(function(){fetchHolidays(nowT().getFullYear())},21600000);
-/* 本页不做任何整页刷新（meta refresh / JS reload 都禁用）：Kindle 浏览器一刷新就会丢 file:// 协议头并报「无法访问网站」 */
+else if(retry===2){var x3=new XMLHttpRequest();x3.open('GET','https://wttr.in/30.59,114.31?format=j1',true);x3.timeout=15000;x3.onload=function(){diag('weather','wttr响应',x3.status);var ok=0;if(x3&&x3.status===200){try{var d=JSON.parse(x3.responseText);if(d&&d.current_condition&&d.current_condition[0]){ok=1;document.getElementById('wt').textContent=Math.round(d.current_condition[0].temp_C)+'°';var desc=(d.current_condition[0].weatherDesc[0].value||'').trim();var yWW={'Sunny':'☀','Clear':'☀','Sunny ':'☀','Partly cloudy':'⛅','Partly Cloudy':'⛅','Cloudy':'☁','Overcast':'☁','Mist':'≡','Fog':'≡','Fog ':'≡','Light drizzle':'☂','Drizzle':'☂','Light rain':'☔','Light rain shower':'☔','Moderate rain':'☔','Heavy rain':'☔','Heavy rain at times':'☔','Moderate or heavy rain shower':'☔','Torrential rain shower':'☔','Light freezing rain':'☔','Patchy rain possible':'☂','Patchy light drizzle':'☂','Patchy light rain':'☂','Light sleet':'☔','Moderate or heavy sleet':'☔','Light snow':'❄','Snow':'❄','Heavy snow':'❄','Patchy snow possible':'❄','Light snow showers':'❄','Moderate or heavy snow showers':'❄','Blowing snow':'❄','Blizzard':'❄','Light sleet showers':'☔','Moderate or heavy sleet showers':'☔','Thunderstorm':'⛈','Thunderstorms':'⛈','Thunderstorms ':'⛈','Patchy light rain with thunder':'⛈','Moderate or heavy rain with thunder':'⛈','Patchy light snow with thunder':'⛈','Moderate or heavy snow with thunder':'⛈'};var yWD={'Sunny':'晴','Clear':'晴','Sunny ':'晴','Partly cloudy':'多云','Partly Cloudy':'多云','Cloudy':'阴','Overcast':'阴','Mist':'雾','Fog':'雾','Fog ':'雾','Light drizzle':'小雨','Drizzle':'小雨','Light rain':'雨','Light rain shower':'阵雨','Moderate rain':'雨','Heavy rain':'大雨','Heavy rain at times':'大雨','Moderate or heavy rain shower':'阵雨','Torrential rain shower':'大暴雨','Light freezing rain':'冻雨','Patchy rain possible':'可能有雨','Patchy light drizzle':'毛毛雨','Patchy light rain':'小雨','Light sleet':'雨夹雪','Moderate or heavy sleet':'雨夹雪','Light snow':'雪','Snow':'雪','Heavy snow':'大雪','Patchy snow possible':'可能有雪','Light snow showers':'小雪','Moderate or heavy snow showers':'中到大雪','Blowing snow':'吹雪','Blizzard':'暴风雪','Light sleet showers':'雨夹雪阵雨','Moderate or heavy sleet showers':'雨夹雪阵雨','Thunderstorm':'雷暴','Thunderstorms':'雷暴','Thunderstorms ':'雷暴','Patchy light rain with thunder':'雷阵雨','Moderate or heavy rain with thunder':'雷暴伴有大雨','Patchy light snow with thunder':'雷暴伴有小雪','Moderate or heavy snow with thunder':'雷暴伴有大雪'};document.getElementById('wi').textContent=yWW[desc]||'☁';document.getElementById('wd').textContent=yWD[desc]||desc;saveWx()}}catch(e){}}x3=null};x3.ontimeout=function(){diag('weather','wttr超时','');x3=null};x3.onerror=function(){diag('weather','wttr错误','');x3=null};x3.send()}}
+/* ===================== v3.10 稳定性守护 =====================
+ * 背景：该固件的 Kindle 浏览器在长时间保留同一文档、持续跑定时器/轮询后，
+ * 可能把整个标签页带到 “Website Unaccessible”（刷新即恢复）。
+ * 处理：页面只活一小段时间；期间不轮询天气/节假日；每 10 分钟先做同源
+ * 网络探测，确认线路可用后才整页重载，以清空浏览器进程内的累积状态。
+ * 仅对 http/https 启用；file:// 本地备份仍不自动刷新，避免老问题。
+ */
+var HOL_TTL=24*60*60*1000,HOL_RETRY=6*60*60*1000;
+var WX_TTL=30*60*1000,WX_KEY='clock10_wx_v2';
+var HEALTH_KEY='clock10_health_v1';
+var RELOAD_MS=10*60*1000;
+var H_STATE={v:'3.10'};
+
+function saveHolCache(year,fresh){
+  try{localStorage.setItem('clock10_hol_v1_'+year,JSON.stringify({t:Date.now(),data:fresh}))}catch(e){}
+}
+function loadHolCache(year){
+  try{
+    var c=JSON.parse(localStorage.getItem('clock10_hol_v1_'+year)||'null');
+    if(!c||typeof c.t!=='number'||!c.data)return false;
+    var age=Date.now()-c.t;if(age<0||age>HOL_TTL)return false;
+    var n=0,k;
+    for(k in c.data){if(c.data.hasOwnProperty(k)){HOL[k]=c.data[k];n++}}
+    return n>0;
+  }catch(e){return false}
+}
+function bootHolidays(){
+  var y=nowT().getFullYear();
+  if(loadHolCache(y)){diag('holiday','使用本地缓存','');return}
+  var now=Date.now(),last=0;
+  try{last=parseInt(localStorage.getItem('clock10_hol_try')||'0',10)||0}catch(e){}
+  if(now<last||now-last>=HOL_RETRY){
+    try{localStorage.setItem('clock10_hol_try',String(now))}catch(e){}
+    setTimeout(function(){fetchHolidays(y)},1200);
+  }
+}
+
+function loadWxCache(){
+  var c=null;
+  try{c=JSON.parse(localStorage.getItem(WX_KEY)||'null')}catch(e){}
+  if(c&&typeof c.t==='number'&&typeof c.wt==='string'&&c.wt&&typeof c.wd==='string'){
+    document.getElementById('wt').textContent=c.wt;
+    document.getElementById('wi').textContent=c.wi||'';
+    document.getElementById('wd').textContent=c.wd||'--';
+    var age=Date.now()-c.t;
+    return age>=0&&age<WX_TTL;
+  }
+  return false;
+}
+function saveWx(){
+  try{
+    var wt=document.getElementById('wt').textContent,wi=document.getElementById('wi').textContent,wd=document.getElementById('wd').textContent;
+    if(wt&&wt!=='--°'&&wd&&wd!=='--')localStorage.setItem(WX_KEY,JSON.stringify({t:Date.now(),wt:wt,wi:wi,wd:wd}));
+  }catch(e){}
+}
+function bootWeather(){
+  var fresh=loadWxCache();
+  if(!fresh)setTimeout(function(){wx(0)},2500);
+}
+
+function healthSave(){try{localStorage.setItem(HEALTH_KEY,JSON.stringify(H_STATE))}catch(e){}}
+function healthLoad(){
+  var now=Date.now(),prev=null;
+  try{prev=JSON.parse(localStorage.getItem(HEALTH_KEY)||'null')}catch(e){}
+  H_STATE={v:'3.10',first:(prev&&prev.first)||now,boot:now,last:now,
+    loads:((prev&&prev.loads)||0)+1,reloads:(prev&&prev.reloads)||0,pingFails:(prev&&prev.pingFails)||0,
+    lastGap:(prev&&prev.last)?now-prev.last:-1,lastReason:(prev&&prev.lastReason)||'first-load',
+    page:(location.protocol+'//'+location.host+location.pathname)};
+  healthSave();
+}
+function healthTick(){
+  var now=Date.now();
+  if(now-H_STATE.last>=60000){H_STATE.last=now;healthSave()}
+}
+
+function autoReloadAllowed(){return location.protocol==='http:'||location.protocol==='https:'}
+function reloadRetryDelay(){return(typeof window.__CLOCK_RETRY_MS==='number'&&window.__CLOCK_RETRY_MS>=200)?window.__CLOCK_RETRY_MS:60000}
+function startReloadGuard(){
+  if(!autoReloadAllowed())return;
+  var ms=(typeof window.__CLOCK_RELOAD_MS==='number'&&window.__CLOCK_RELOAD_MS>=1000)?window.__CLOCK_RELOAD_MS:RELOAD_MS;
+  setTimeout(reloadGuard,ms);
+}
+function reloadGuard(){
+  if(!autoReloadAllowed())return;
+  var finished=false,img=document.createElement('img'),timer=null;
+  function done(ok){
+    if(finished)return;finished=true;
+    if(timer)clearTimeout(timer);
+    img.onload=null;img.onerror=null;
+    H_STATE.last=Date.now();
+    if(ok){
+      H_STATE.reloads=(H_STATE.reloads||0)+1;H_STATE.lastReason='auto-reload';healthSave();
+      try{location.reload();return}catch(e){}
+    }
+    H_STATE.pingFails=(H_STATE.pingFails||0)+1;H_STATE.lastReason='ping-failed';healthSave();
+    try{img.src=''}catch(e){}
+    setTimeout(reloadGuard,reloadRetryDelay());
+  }
+  timer=setTimeout(function(){done(false)},8000);
+  img.onload=function(){done(true)};
+  img.onerror=function(){done(false)};
+  img.src='ping.png?guard='+Date.now();
+}
+/* =================== v3.10 稳定性守护结束 =================== */
+
+diag('init','页面加载','');
+showDiag();
+healthLoad();
+initFallback();
+initFest();
+var calOffset=0,SWIPE_THRESH=45;
+(function(){var k;for(k in FEST){if(FEST.hasOwnProperty(k)&&FEST[k]==='清明')HOL[k]='清明'}})();
+bootWeather();
+bootHolidays();
+DOT_DOTS=document.querySelectorAll('.dot i');
+tick();
+updateCountdown();
+setInterval(tick,10000);
+startReloadGuard();
+/* v3.10：不再在页面存活期间轮询天气/节假日，也更不做强制透明度重绘。
+ * 页面每 10 分钟经同源 ping 确认在线后主动重载；HTTP(S) 可安全重载，
+ * file:// 本地版不会启用自动重载。 */
 window.scrollTo(0,0);
 document.addEventListener('touchstart',function(e){e.preventDefault()});
 document.addEventListener('touchmove',function(e){e.preventDefault()});
