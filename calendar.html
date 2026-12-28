@@ -3,7 +3,7 @@
 <head><meta charset="UTF-8">
 <meta name="viewport" content="width=1072,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
-<title>小Q时钟 v3.11</title>
+<title>小Q时钟 v3.12</title>
 <style>
 *{margin:0;padding:0}
 html{width:1072px;height:1200px;overflow:hidden}
@@ -208,11 +208,11 @@ else if(retry===2){var x3=new XMLHttpRequest();x3.open('GET','https://wttr.in/30
  * 可选 ?trace 模式把极少量运行事件发到家里日志与临时 HTTPS 调试主题。
  */
 var HOL_TTL=24*60*60*1000,HOL_RETRY=6*60*60*1000;
-var WX_TTL=30*60*1000,WX_KEY='clock10_wx_v2';
-var H_STATE={v:'3.11',boot:Date.now(),last:Date.now()};
+var WX_TTL=60*60*1000,WX_KEY='clock10_wx_v2';
+var H_STATE={v:'3.12',boot:Date.now(),last:Date.now(),loads:1,prevBoot:0,prevLast:0,prevLoads:0,prevSrc:''};
 var TRACE=location.search.indexOf('trace')>=0;
-var TRACE_TOPIC='clock10-c7f1a9e2d4b84f60a3d1';
-var TRACE_REF=[],lastTrace=0,lastHolTry=0,lastWxTry=0,lastMaint=0;
+var REPORT_URL='https://webhook.site/6a583568-61a4-421b-922c-d7ed7c683bba';
+var STATE_COOKIE='clock10_state_v1',STATE_WIN='c10state:',lastHolTry=0,lastWxTry=0;
 
 function saveHolCache(year,fresh){
   try{localStorage.setItem('clock10_hol_v1_'+year,JSON.stringify({t:Date.now(),data:fresh}))}catch(e){}
@@ -270,41 +270,52 @@ function maintenance(){
     lastHolTry=now;
     try{fetchHolidays(nowT().getFullYear())}catch(e){diag('holiday','更新异常',(e&&e.message)||'')}
   }
-  if(TRACE)traceSend('MAINT','age='+Math.round((now-H_STATE.boot)/1000)+'s');
 }
 
-function traceSend(ev,detail){
-  if(!TRACE)return;
+function packState(){return '312.'+H_STATE.boot+'.'+H_STATE.last+'.'+H_STATE.loads;}
+function saveState(){
+  var v=packState();
+  try{document.cookie=STATE_COOKIE+'='+v+'; max-age=2592000; path=/';}catch(e){}
+  try{window.name=STATE_WIN+v;}catch(e){}
+  try{localStorage.setItem('clock10_state_v1',v);}catch(e){}
+}
+function parseState(s,src,best){
   try{
-    var msg='v311 '+ev+' '+(detail||'')+' t='+Math.round(Date.now()/1000);
-    var enc=encodeURIComponent(msg);
-    var a=new Image();a.src='https://ntfy.sh/'+TRACE_TOPIC+'/publish?message='+enc;TRACE_REF.push(a);
-    while(TRACE_REF.length>30)TRACE_REF.shift();
+    var a=String(s||'').split('.');
+    if(a.length<4||a[0]!=='312')return;
+    var boot=parseInt(a[1],10)||0,last=parseInt(a[2],10)||0,loads=parseInt(a[3],10)||0;
+    if(boot>0&&last>=boot&&boot>=best.boot){best.boot=boot;best.last=last;best.loads=loads;best.src=src;}
   }catch(e){}
 }
+function readPrevState(){
+  var best={boot:0,last:0,loads:0,src:''};
+  try{var m=document.cookie.match(/(?:^|;\s*)clock10_state_v1=([^;]+)/);if(m)parseState(decodeURIComponent(m[1]),'cookie',best);}catch(e){}
+  try{if(window.name&&window.name.indexOf(STATE_WIN)===0)parseState(window.name.substring(STATE_WIN.length),'window',best);}catch(e){}
+  try{parseState(localStorage.getItem('clock10_state_v1'),'storage',best);}catch(e){}
+  return best;
+}
 function healthLoad(){
-  H_STATE={v:'3.11',boot:Date.now(),last:Date.now()};
-  lastTrace=Date.now();
+  var now=Date.now(),p=readPrevState();
+  H_STATE={v:'3.12',boot:now,last:now,loads:(p.loads||0)+1,prevBoot:p.boot,prevLast:p.last,prevLoads:p.loads||0,prevSrc:p.src};
+  saveState();
 }
-function healthTick(){
-  var now=Date.now();H_STATE.last=now;
+function healthTick(){H_STATE.last=Date.now();saveState();}
+function reportBoot(){
   if(!TRACE)return;
-  if(now-lastTrace>=5*60*1000){lastTrace=now;traceSend('HB','age='+Math.round((now-H_STATE.boot)/1000)+'s');}
+  try{
+    var now=Date.now();
+    var d='v312|boot='+Math.floor(H_STATE.boot/1000)+'|prevBoot='+Math.floor((H_STATE.prevBoot||0)/1000)+'|prevLast='+Math.floor((H_STATE.prevLast||0)/1000)+'|prevLoads='+(H_STATE.prevLoads||0)+'|gapSincePrevLast='+(H_STATE.prevLast?Math.round((now-H_STATE.prevLast)/1000):-1)+'|prevRun='+(H_STATE.prevLast&&H_STATE.prevBoot?Math.round((H_STATE.prevLast-H_STATE.prevBoot)/1000):-1)+'|src='+(H_STATE.prevSrc||'none')+'|loads='+H_STATE.loads+'|ua='+encodeURIComponent(String(navigator.userAgent||'').slice(0,180));
+    var img=new Image();img.src=REPORT_URL+'?m='+encodeURIComponent(d);window._reportImg=img;
+  }catch(e){}
 }
-function initTrace(){
-  if(!TRACE)return;
-  window.onerror=function(m,u,l){traceSend('JSERR',String(m||'').slice(0,80)+'@'+String(l||''));return false};
-  try{window.addEventListener('pagehide',function(){traceSend('PAGEHIDE','age='+Math.round((Date.now()-H_STATE.boot)/1000)+'s')})}catch(e){}
-  try{document.addEventListener('visibilitychange',function(){traceSend('VIS',String(document.visibilityState||document.webkitHidden))})}catch(e){}
-}
+/* =================== v3.12 轻量长跑版结束 =================== */
 /* =================== v3.11 轻量长跑版结束 =================== */
 
 
 diag('init','页面加载','');
 showDiag();
 healthLoad();
-initTrace();
-traceSend('BOOT','host='+location.hostname+' age=0');
+reportBoot();
 initFallback();
 initFest();
 var calOffset=0,SWIPE_THRESH=45;
@@ -315,9 +326,9 @@ DOT_DOTS=document.querySelectorAll('.dot i');
 tick();
 updateCountdown();
 setInterval(tick,10000);
-setInterval(function(){try{maintenance()}catch(e){diag('maint','维护异常',(e&&e.message)||'')}},30*60*1000);
-/* v3.11：不做任何自动导航/重载。天气每30分钟原地更新，节假日每24小时更新；
- * 每小时只有很少的网络请求，不再反复请求 GitHub Pages 的入口文件。 */
+setInterval(function(){try{maintenance()}catch(e){diag('maint','维护异常',(e&&e.message)||'')}},60*60*1000);
+/* v3.12：不做任何自动导航/重载，也没有心跳轮询/远程日志。只在启动时上报一次
+ * 上一段会话的本地存活时间（仅 ?trace=1）；天气每小时原地更新，节假日每24小时。 */
 window.scrollTo(0,0);
 document.addEventListener('touchstart',function(e){e.preventDefault()});
 document.addEventListener('touchmove',function(e){e.preventDefault()});
